@@ -1,0 +1,28 @@
+# anysio/ui
+
+Shared Blade components for every Anysio system (Anysio PMS, Anysio Hub, Anysio Social Media),
+so buttons, forms, modals and tables look and work the same everywhere.
+
+Pages keep the usual names: `<x-form.primary-button>`, `<x-modal>`, `<x-table.th>` and so on.
+A system's own `resources/views/components` file with the same name is used instead of the
+shared one: only do that when the system really needs something different, and say why in the file.
+
+## What belongs here
+
+Only components that two or more systems use: form fields, buttons, modals, dropdowns, navigation
+links, table headers. A component only one system uses (leases, maintenance, subscriptions) stays
+in that system.
+
+## Changing a component
+
+Change it here, never in a copy inside a system. Then bump `version` in `composer.json` and run
+`composer update anysio/ui` in each system (in Docker: `docker compose exec app composer update anysio/ui`).
+
+## Using it in a system (local Docker)
+
+1. In the system's `composer.json`: `"anysio/ui": "^1.0"` in `require`, and a path repository
+   `{"type": "path", "url": "../anysio-ui", "options": {"symlink": true}}`.
+2. In `compose.yaml`, mount the folder beside the project: `- ../anysio-ui:/var/www/anysio-ui:ro`.
+3. In `tailwind.config.js` `content`: `'../anysio-ui/resources/views/**/*.blade.php'` and
+   `'./vendor/anysio/ui/resources/views/**/*.blade.php'`, so Tailwind keeps the classes these files use.
+4. Delete the system's own copies of the shared files.

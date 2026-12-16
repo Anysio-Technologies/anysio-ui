@@ -1,0 +1,24 @@
+{
+    "name": "anysio/ui",
+    "description": "Shared Blade components for every Anysio system (PMS, Hub, Social Media).",
+    "type": "library",
+    "version": "1.0.0",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^11.0|^12.0",
+        "illuminate/view": "^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Anysio\\Ui\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Anysio\\Ui\\UiServiceProvider"
+            ]
+        }
+    }
+}
