@@ -2,7 +2,7 @@
     "name": "anysio/ui",
     "description": "Shared Blade components for every Anysio system (PMS, Hub, Social Media).",
     "type": "library",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "proprietary",
     "require": {
         "php": "^8.2",

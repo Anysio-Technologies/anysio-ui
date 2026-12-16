@@ -13,6 +13,11 @@ Only components that two or more systems use: form fields, buttons, modals, drop
 links, table headers. A component only one system uses (leases, maintenance, subscriptions) stays
 in that system.
 
+## Page components
+
+`<x-ui.page-header>`, `<x-ui.card>`, `<x-ui.table>` with `<x-ui.empty-row>`, and `<x-ui.badge status="paid">`,
+whose colours follow the Anysio theme (green good, amber waiting, red problem, blue in progress, grey void).
+
 ## Changing a component
 
 Change it here, never in a copy inside a system. Then bump `version` in `composer.json` and run
