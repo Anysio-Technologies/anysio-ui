@@ -12,6 +12,7 @@
     'ignoreCheckoutOrRenew' => false,
     'openOnFocus' => true,
     'lazyOptions' => false,
+    'submitOnChange' => false, // submit the surrounding form when the user picks an option (list filters)
 ])
 
 @php
@@ -40,6 +41,12 @@
 
     $inputKey = $name ? rtrim(str_replace(['[', ']'], ['.', ''], $name), '.') : null;
     $rawVal = $inputKey ? request($inputKey, old($inputKey, $value)) : $value;
+    if ($rawVal instanceof \BackedEnum) {
+        $rawVal = $rawVal->value;
+    }
+    if (is_int($rawVal) || is_float($rawVal)) {
+        $rawVal = (string) $rawVal;
+    }
 
     // Always normalize $selectedValues as an array for internal Alpine compatibility
     if (is_array($rawVal)) {
@@ -196,6 +203,9 @@
             this.$refs.hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
         }
         this.$dispatch('change', { value: this.isMultiple ? this.selectedValues : (this.selectedValues[0] || null) });
+        @if($submitOnChange)
+        if (!this.submitting) { this.submitting = true; this.$root.closest('form')?.requestSubmit(); }
+        @endif
     },
     toggleDropdown() {
         if (this.isDisabled) return;

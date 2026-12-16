@@ -18,6 +18,19 @@ in that system.
 `<x-ui.page-header>`, `<x-ui.card>`, `<x-ui.table>` with `<x-ui.empty-row>`, and `<x-ui.badge status="paid">`,
 whose colours follow the Anysio theme (green good, amber waiting, red problem, blue in progress, grey void).
 
+## Dialogs and dates
+
+- `<x-modals.confirmation-modal id="delete-post" title="Delete this post?">` is the titled Anysio dialog with an X button.
+  Open it with `$dispatch('open-delete-post')`, close it with `$dispatch('close-delete-post')`. It shakes, and stays open,
+  when the user clicks outside it. Its open state is an Alpine variable named after the id (`deletePost`), so pick an id
+  that is not already a variable on the page.
+- `<x-form.date-input id="from" name="from" :value="...">` shows dd/mm/yyyy and sends yyyy-mm-dd.
+  `mode="month"` picks a month, `mode="datetime"` adds a 24-hour time (sends `Y-m-d H:i`).
+- `<x-form.input-select :submit-on-change="true">` submits its form when an option is picked (list filters).
+- `<x-form.secondary-button href="...">` renders a link styled as the button; `size="sm"` makes it smaller.
+- `<x-form.form :preserve-textarea-enter="true">` keeps Enter as a new line in text boxes (the form otherwise moves
+  to the next field on Enter). Upload forms pass `enctype="multipart/form-data"`.
+
 ## Changing a component
 
 Change it here, never in a copy inside a system. Then bump `version` in `composer.json` and run

@@ -65,7 +65,7 @@
                     const len = nextEl.value.length;
                     // 使用 setTimeout 确保在 focus 之后执行，兼容性更好
                     setTimeout(() => {
-                        nextEl.setSelectionRange(len, len);
+                        try { nextEl.setSelectionRange(len, len); } catch (e) { /* email and number fields have no caret position */ }
                     }, 0);
                 }
             }
@@ -117,7 +117,7 @@
                 )
             ) {
                 const len = first.value.length;
-                first.setSelectionRange(len, len);
+                try { first.setSelectionRange(len, len); } catch (e) { /* email and number fields have no caret position */ }
             }
         }
         @endif
